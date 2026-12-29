@@ -272,20 +272,20 @@ function HomePage({ onNavigate }: { onNavigate: (path: Route) => void }) {
             <div className="button-row"><ButtonLink to="/contact" onNavigate={onNavigate}>Request a quote <ArrowUpRight size={17} /></ButtonLink><ButtonLink to="/gallery" variant="outline" onNavigate={onNavigate}>See the difference <ArrowRight size={17} /></ButtonLink></div>
             <div className="hero-location"><MapPin size={16} /> Serving San Antonio, Texas <span>•</span> Mobile service inquiries</div>
           </div>
-          <div className="hero-orbit reveal-scale" aria-hidden="true">
-            <div className="orbit-glow" /><div className="orbit-ring orbit-ring-one" /><div className="orbit-ring orbit-ring-two" /><img src={assets.logo} alt="" /><span className="orbit-label orbit-label-top">RESTORE</span><span className="orbit-label orbit-label-bottom">DRIVE SAFER</span>
+          <div className="hero-previews reveal-scale">
+            {services.slice(0, 2).map((service) => <a className="hero-preview" href="/services" key={service.title} onClick={(event) => { event.preventDefault(); onNavigate('/services'); }}><img src={service.image} alt="" /><span><small>Headlight restoration</small><strong>{service.shortTitle}</strong><ArrowUpRight size={16} /></span></a>)}
           </div>
         </div>
         <a className="hero-scroll" href="#difference" aria-label="Scroll to the difference section"><span /> Explore our work <ArrowDownRight size={16} /></a>
       </section>
 
-      <section id="difference" className="section section-dark comparison-section">
-        <div className="container split-heading"><div><SectionTag>01 / The difference</SectionTag><h2>Clear headlights change<br /><em>the whole front end.</em></h2></div><p>Cloudy, yellowed surfaces can make a vehicle look older than it is. Explore a side-by-side demonstration of the visual change a focused restoration can create.</p></div>
-        <div className="container comparison-wrap"><BeforeAfter /></div>
+      <section className="section section-light home-services">
+        <div className="container"><div className="split-heading"><div><SectionTag>01 / What we do</SectionTag><h2>Focused service.<br /><em>Visible results.</em></h2></div><p>From everyday automotive headlights to suitable aircraft and marine inquiries, every service starts with understanding the material and condition in front of us.</p></div><div className="service-grid">{services.slice(0, 6).map((service) => <ServiceCard key={service.title} service={service} onNavigate={onNavigate} />)}</div></div>
       </section>
 
-      <section className="section section-light">
-        <div className="container"><div className="split-heading"><div><SectionTag>02 / What we do</SectionTag><h2>Focused service.<br /><em>Visible results.</em></h2></div><p>From everyday automotive headlights to suitable aircraft and marine inquiries, every service starts with understanding the material and condition in front of us.</p></div><div className="service-grid">{services.slice(0, 6).map((service) => <ServiceCard key={service.title} service={service} onNavigate={onNavigate} />)}</div></div>
+      <section id="difference" className="section section-dark comparison-section">
+        <div className="container split-heading"><div><SectionTag>02 / The difference</SectionTag><h2>Clear headlights change<br /><em>the whole front end.</em></h2></div><p>Cloudy, yellowed surfaces can make a vehicle look older than it is. Explore a side-by-side demonstration of the visual change a focused restoration can create.</p></div>
+        <div className="container comparison-wrap"><BeforeAfter /></div>
       </section>
 
       <section className="section feature-section"><div className="container feature-grid"><div className="feature-image"><img src={assets.comparisonThree} alt="Automotive headlight restoration example" loading="lazy" /><span className="image-stamp">SA / 01</span></div><div className="feature-copy"><SectionTag>03 / Why SA</SectionTag><h2>A sharper look<br /><em>starts with the details.</em></h2><p>We keep the focus where it belongs: on the surface, the process, and the appearance you want to bring back.</p><div className="feature-list"><Feature icon={MapPin} title="Mobile convenience" text="Ask about restoring your headlights at a location that works for you." /><Feature icon={ShieldCheck} title="Specialized focus" text="A dedicated approach to headlight cleaning, polishing, and restoration." /><Feature icon={CircleCheck} title="Multiple applications" text="Automotive, aircraft, and suitable marine component inquiries." /><Feature icon={Sparkles} title="Attention to detail" text="Careful assessment before any service recommendation." /></div></div></div></section>
