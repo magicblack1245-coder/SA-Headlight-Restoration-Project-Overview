@@ -51,7 +51,7 @@ type Service = {
 };
 
 const assets = {
-  logo: '/image.png',
+  logo: '/image-transparent.png',
   comparisonOne: '/image copy.png',
   comparisonTwo: '/image copy 2.png',
   comparisonThree: '/image copy 3.png',
@@ -163,7 +163,7 @@ function App() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 900);
+    const timer = window.setTimeout(() => setLoading(false), 1900);
     const onScroll = () => setShowTop(window.scrollY > 520);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
@@ -206,10 +206,18 @@ function App() {
 
 function Loader() {
   return (
-    <div className="loader" aria-label="Loading SA Headlight Restoration">
-      <div className="loader-ring"><img src={assets.logo} alt="SA Headlight Restoration" /></div>
-      <span className="loader-line" />
-      <p>RESTORE <b>•</b> PROTECT <b>•</b> DRIVE SAFER</p>
+    <div className="loader" role="status" aria-label="Loading SA Headlight Restoration">
+      <div className="loader-emblem">
+        <span className="loader-orbit loader-orbit-one" />
+        <span className="loader-orbit loader-orbit-two" />
+        <span className="loader-beam" />
+        <img className="loader-logo" src={assets.logo} alt="SA Headlight Restoration" />
+      </div>
+      <div className="loader-copy">
+        <span className="loader-kicker">MOBILE HEADLIGHT RESTORATION</span>
+        <span className="loader-progress"><i /></span>
+        <p>RESTORE <b>•</b> PROTECT <b>•</b> DRIVE SAFER</p>
+      </div>
     </div>
   );
 }
