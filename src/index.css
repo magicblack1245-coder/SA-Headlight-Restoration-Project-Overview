@@ -323,3 +323,65 @@ h3 { font-weight: 600; }
   .service-detail-copy h3 { font-size: 24px; }
   .faq-item { padding: 0 16px; }
 }
+
+:root {
+  --neutral-50: #0d1722;
+  --neutral-100: #111e2b;
+  --neutral-200: #28394a;
+  --neutral-400: #a1afbd;
+  --neutral-600: #c0cad4;
+  --neutral-800: #e5ebf1;
+  --line: rgba(204, 220, 234, .14);
+  --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+}
+body { background: var(--primary-950); color: #f5f7fa; }
+.section-light, .process-section, .approach-section { background: var(--primary-900); color: #f5f7fa; }
+.section-light h2, .process-section h2, .approach-section h2,
+.service-card h3, .process-step h3, .faq-item button, .service-detail h3,
+.contact-info h2, .legal-page h1, .legal-page h2, .narrow-content .lead,
+.card-content h3, .service-title-row h3 { color: #f5f7fa; }
+.section-light .section-tag, .process-section .section-tag, .approach-section .section-tag { color: var(--secondary-400); }
+.site-header { color: #f5f7fa; }
+.header-inner { background: rgba(9, 17, 26, .95); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 8px 30px rgba(0,0,0,.28); }
+.main-nav a { color: rgba(245,247,250,.78); }
+.main-nav a:hover, .main-nav a.active { color: #fff; background: rgba(255,255,255,.08); }
+.menu-toggle { color: #f5f7fa; }
+.main-nav .nav-cta:hover { background: var(--secondary-600); }
+.hero { color: #fff; background: var(--primary-950); }
+.hero-overlay { background: linear-gradient(90deg, rgba(5,8,13,.97) 0%, rgba(5,8,13,.87) 28%, rgba(5,8,13,.62) 50%, rgba(5,8,13,.18) 78%, rgba(5,8,13,.34) 100%); }
+.eyebrow { color: var(--secondary-400); }
+.eyebrow b { color: rgba(255,255,255,.45); }
+.hero-description, .hero-location { color: rgba(255,255,255,.76); }
+.hero .button-outline { background: rgba(9,17,26,.45); border-color: rgba(255,255,255,.5); color: #fff; }
+.hero .button-outline:hover { background: #fff; color: var(--primary-900); }
+.hero-preview { background: rgba(13,23,34,.97); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 35px rgba(0,0,0,.35); }
+.hero-preview small { color: var(--neutral-400); }
+.hero-preview strong { color: #f5f7fa; }
+.hero-scroll { color: rgba(255,255,255,.72); }
+.service-card, .process-step, .contact-card, .quote-form, .faq-item, .service-detail {
+  background: #111e2b;
+  border-color: var(--line);
+}
+.service-card { box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+.service-card:hover { box-shadow: 0 20px 48px rgba(0,0,0,.35); }
+.card-content > p:not(.card-number), .process-step p, .home-services .split-heading > p,
+.service-detail-copy > p, .service-detail ul, .contact-info > p, .faq-answer p,
+.narrow-content p, .about-intro > div > p, .service-detail-copy p { color: var(--neutral-400); }
+.card-content .button, .about-intro .button, .service-detail .button { color: #f5f7fa; border-color: var(--neutral-200); }
+.card-content .button:hover, .about-intro .button:hover, .service-detail .button:hover { background: var(--secondary-700); border-color: var(--secondary-700); color: #fff; }
+.process-step { border-top-color: var(--secondary-400); }
+.faq-item button { color: #f5f7fa; }
+.faq-section { background: var(--primary-950); color: #f5f7fa; }
+.service-detail { background: #111e2b; }
+.contact-card strong, .contact-card small, .contact-card { color: #f5f7fa; }
+.quote-form input, .quote-form select, .quote-form textarea { color: #f5f7fa; background: #0d1722; border-color: var(--line); }
+.quote-form input::placeholder, .quote-form textarea::placeholder { color: var(--neutral-400); }
+.filter-tabs button { color: var(--neutral-400); border-color: var(--line); }
+.filter-tabs button:hover, .filter-tabs button.selected { background: var(--secondary-700); color: #fff; border-color: var(--secondary-700); }
+.gallery-item { background: var(--primary-800); }
+.legal-page a { color: var(--secondary-400); }
+.main-nav { color: #f5f7fa; }
+@media (max-width: 900px) {
+  .main-nav { background: #0d1722; border: 1px solid var(--line); }
+  .hero-overlay { background: linear-gradient(90deg, rgba(5,8,13,.96), rgba(5,8,13,.76) 70%, rgba(5,8,13,.48)); }
+}
